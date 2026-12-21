@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Gradiente principal: Ciano (Masculino) para Roxo (Feminino) -->
+    <linearGradient id="codexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <!-- Fundo escuro minimalista -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C151B" />
+      <stop offset="100%" stop-color="#130C1A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base arredondada estilo app nativo -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)" stroke="url(#codexGrad)" stroke-width="6" stroke-opacity="0.25" />
+
+  <!-- Hexágono externo em traço único minimalista -->
+  <polygon
+    points="256,88 402,172 402,340 256,424 110,340 110,172"
+    fill="none"
+    stroke="url(#codexGrad)"
+    stroke-width="26"
+    stroke-linejoin="round"
+  />
+
+  <!-- Barra de treino geométrica minimalista -->
+  <g fill="url(#codexGrad)">
+    <!-- Eixo central -->
+    <rect x="172" y="240" width="168" height="32" rx="16" />
+    <!-- Anilhas esquerdas -->
+    <rect x="148" y="196" width="28" height="120" rx="12" />
+    <rect x="116" y="218" width="20" height="76" rx="10" />
+    <!-- Anilhas direitas -->
+    <rect x="336" y="196" width="28" height="120" rx="12" />
+    <rect x="376" y="218" width="20" height="76" rx="10" />
+  </g>
+</svg>
