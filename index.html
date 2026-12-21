@@ -59,6 +59,8 @@
       --accent: #00E5FF;
       --accent-deep: #00A8CC;
       --accent-rgb: 0, 229, 255;
+      --header-bg: rgba(6, 11, 15, 0.80);
+      --nav-bg: rgba(8, 14, 18, 0.90);
     }
 
     [data-theme="feminino"] {
@@ -69,6 +71,8 @@
       --accent: #A855F7;
       --accent-deep: #C084FC;
       --accent-rgb: 168, 85, 247;
+      --header-bg: rgba(10, 6, 14, 0.82);
+      --nav-bg: rgba(14, 9, 20, 0.92);
     }
 
     * {
@@ -140,6 +144,36 @@
       user-select: none;
     }
 
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .day-scroll-fade {
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
+
+    .nav-btn-active {
+      position: relative;
+      color: var(--accent);
+    }
+
+    .nav-btn-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 999px 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
+    }
+
     .ring-progress {
       transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
       transform: rotate(-90deg);
@@ -167,11 +201,20 @@
     }
 
     @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
     .modal-animate {
-      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-animate,
+      .modal-animate,
+      .ring-progress {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -181,20 +224,11 @@
   <canvas id="hex-canvas"></canvas>
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-30 border-b border-borderSubtle/90 backdrop-blur-xl" style="background: rgba(7, 10, 11, 0.78);">
+  <header class="sticky top-0 z-30 border-b border-borderSubtle/90 backdrop-blur-xl transition-colors duration-300" style="background: var(--header-bg);">
     <div class="max-w-md mx-auto px-4 h-15 py-2.5 flex items-center justify-between gap-2">
       <!-- Emblem + Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl accent-soft-bg border accent-soft-border flex items-center justify-center shrink-0 accent-glow">
-          <!-- Custom Sharp Geometric Hexagonal/Barbell SVG Monogram -->
-          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="var(--accent)" stroke-width="2.2" fill="rgba(0,0,0,0.25)"/>
-            <rect x="8.5" y="12" width="3" height="8" rx="1" fill="var(--accent)"/>
-            <rect x="20.5" y="12" width="3" height="8" rx="1" fill="var(--accent)"/>
-            <line x1="11.5" y1="16" x2="20.5" y2="16" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M16 9.5L18.2 12H13.8L16 9.5Z" fill="#F4F8F7"/>
-          </svg>
-        </div>
+        <img src="./favicon.svg" alt="Codex Academy" width="36" height="36" class="w-9 h-9 rounded-xl shrink-0 accent-glow" />
         <div class="truncate">
           <span class="font-bold tracking-tight text-sm leading-none block text-textPrimary">Personal <span class="text-accent accent-text-glow">APP</span></span>
           <span class="text-[10px] font-mono text-textMuted uppercase tracking-widest block mt-0.5">Codex Academy</span>
@@ -236,19 +270,19 @@
     <!-- ================================================ -->
     <section id="view-treino" class="space-y-4 tab-animate">
       <!-- Day Selector Pills -->
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="daySelector"></div>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 pr-4 day-scroll-fade" id="daySelector"></div>
 
       <!-- Daily Summary Card -->
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p id="treinoSessionCode" class="text-[11px] font-mono uppercase tracking-wider text-accent accent-text-glow">SESSÃO A • SEGUNDA</p>
+            <p id="treinoSessionCode" class="text-[11px] font-mono uppercase tracking-wider text-accent">SESSÃO A • SEGUNDA</p>
             <h1 id="treinoFocusTitle" class="text-base font-semibold text-textPrimary mt-0.5 leading-snug">Peitoral Inferior &amp; Tríceps</h1>
             <p id="treinoCardioNote" class="text-xs text-textMuted mt-1">Cardio: Esteira Inclinada</p>
           </div>
-          <div class="text-right shrink-0 flex flex-col items-end gap-1">
+          <div class="text-right shrink-0 flex flex-col items-end gap-1.5">
             <span id="treinoProfileBadge" class="font-mono text-[10px] text-accent accent-soft-bg px-2 py-0.5 rounded-md border accent-soft-border">MAN</span>
-            <button onclick="resetDayPrompt()" class="text-[11px] text-textMuted hover:text-dangerRed transition">
+            <button onclick="resetDayPrompt()" class="text-[11px] text-textMuted hover:text-dangerRed px-2.5 py-1.5 rounded-lg bg-bgBase/60 border border-borderSubtle transition active:scale-95">
               Resetar dia
             </button>
           </div>
@@ -298,7 +332,7 @@
       <div class="glass-card rounded-2xl p-4">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-accent accent-text-glow">Status Fisiológico</p>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-accent">Status Fisiológico</p>
             <h2 class="text-base font-semibold text-textPrimary mt-0.5">Recuperação Muscular</h2>
           </div>
           <div class="text-right">
@@ -353,16 +387,16 @@
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[9px] font-mono text-textMuted uppercase mb-1">Total (min)</label>
-              <input id="cardioTotalMinInput" type="number" min="1" max="120" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-1.5 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
+              <label class="block text-[11px] font-mono text-textMuted uppercase mb-1">Total (min)</label>
+              <input id="cardioTotalMinInput" type="number" min="1" max="120" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-2 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
             </div>
             <div id="cardioWorkWrap">
-              <label class="block text-[9px] font-mono text-textMuted uppercase mb-1">Ativo (seg)</label>
-              <input id="cardioWorkSecInput" type="number" min="5" max="1800" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-1.5 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
+              <label class="block text-[11px] font-mono text-textMuted uppercase mb-1">Ativo (seg)</label>
+              <input id="cardioWorkSecInput" type="number" min="5" max="1800" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-2 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
             </div>
             <div id="cardioRestWrap">
-              <label class="block text-[9px] font-mono text-textMuted uppercase mb-1">Pausa (seg)</label>
-              <input id="cardioRestSecInput" type="number" min="0" max="600" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-1.5 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
+              <label class="block text-[11px] font-mono text-textMuted uppercase mb-1">Pausa (seg)</label>
+              <input id="cardioRestSecInput" type="number" min="0" max="600" class="w-full bg-bgBase border border-borderSubtle rounded-lg px-2 py-2 text-xs font-mono text-textPrimary text-center focus:outline-none focus:border-accent">
             </div>
           </div>
         </div>
@@ -496,7 +530,7 @@
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-accent accent-text-glow">Força Progressiva</p>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-accent">Força Progressiva</p>
             <h2 class="text-base font-semibold text-textPrimary mt-0.5">Recordes Principais (PRs)</h2>
           </div>
         </div>
@@ -507,7 +541,7 @@
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-accent accent-text-glow">Meta de Peso</p>
+            <p class="text-[11px] font-mono uppercase tracking-wider text-accent">Meta de Peso</p>
             <h2 id="weightGoalTitle" class="text-base font-semibold text-textPrimary mt-0.5">Meta: 85.0 kg</h2>
           </div>
           <button onclick="openGoalModal()" class="px-3 py-1.5 rounded-lg accent-soft-bg border accent-soft-border text-accent text-xs font-semibold hover:opacity-90 transition active:scale-95">
@@ -598,18 +632,18 @@
           </div>
           <div>
             <p class="text-[11px] font-medium text-textPrimary leading-none">Descanso</p>
-            <div class="flex items-center gap-1 mt-1.5">
-              <button onclick="startRestTimer(60)" class="font-mono text-[10px] px-2 py-0.5 rounded bg-bgBase border border-borderSubtle text-textMuted hover:text-accent">60s</button>
-              <button onclick="startRestTimer(90)" class="font-mono text-[10px] px-2 py-0.5 rounded bg-bgBase border border-borderSubtle text-textMuted hover:text-accent">90s</button>
-              <button onclick="startRestTimer(120)" class="font-mono text-[10px] px-2 py-0.5 rounded bg-bgBase border border-borderSubtle text-textMuted hover:text-accent">120s</button>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <button onclick="startRestTimer(60)" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-bgBase border border-borderSubtle text-textMuted hover:text-accent active:scale-95 transition">60s</button>
+              <button onclick="startRestTimer(90)" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-bgBase border border-borderSubtle text-textMuted hover:text-accent active:scale-95 transition">90s</button>
+              <button onclick="startRestTimer(120)" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-bgBase border border-borderSubtle text-textMuted hover:text-accent active:scale-95 transition">120s</button>
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-1">
-          <button id="restPauseBtn" onclick="toggleRestPause()" class="px-2.5 py-2 rounded-lg bg-bgBase border border-borderSubtle text-[11px] font-medium text-textPrimary hover:border-accent transition">
+        <div class="flex items-center gap-1.5">
+          <button id="restPauseBtn" onclick="toggleRestPause()" class="px-3 py-2 rounded-xl bg-bgBase border border-borderSubtle text-xs font-medium text-textPrimary hover:border-accent active:scale-95 transition">
             Pausar
           </button>
-          <button onclick="closeRestTimer()" class="p-2 rounded-lg text-textMuted hover:text-textPrimary transition" aria-label="Fechar descanso">
+          <button onclick="closeRestTimer()" class="w-9 h-9 flex items-center justify-center rounded-xl text-textMuted hover:text-textPrimary hover:bg-bgBase transition" aria-label="Fechar descanso">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -621,7 +655,7 @@
   </div>
 
   <!-- FIXED BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-borderSubtle/90 backdrop-blur-xl pb-safe" style="background: rgba(13, 18, 21, 0.88);">
+  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-borderSubtle/90 backdrop-blur-xl pb-safe transition-colors duration-300" style="background: var(--nav-bg);">
     <div class="max-w-md mx-auto grid grid-cols-4 h-16 px-1">
       <button onclick="switchTab('treino')" id="nav-treino" class="flex flex-col items-center justify-center gap-1 transition active:scale-90">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -663,11 +697,11 @@
   </div>
 
   <!-- EXERCISE EDIT / ADD MODAL -->
-  <div id="exerciseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card modal-animate rounded-2xl max-w-sm w-full p-5 space-y-3.5">
+  <div id="exerciseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card modal-animate rounded-t-3xl sm:rounded-2xl max-w-md sm:max-w-sm w-full p-5 pb-safe space-y-3.5">
       <div class="flex items-center justify-between">
         <h4 id="exerciseModalTitle" class="text-base font-semibold text-textPrimary">Editar Exercício</h4>
-        <button onclick="closeExerciseModal()" class="text-textMuted hover:text-textPrimary p-1">✕</button>
+        <button onclick="closeExerciseModal()" class="w-9 h-9 flex items-center justify-center rounded-xl text-textMuted hover:text-textPrimary hover:bg-surfaceAlt transition" aria-label="Fechar modal">✕</button>
       </div>
 
       <div class="space-y-3">
@@ -712,8 +746,8 @@
   </div>
 
   <!-- CONFIRM MODAL -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card modal-animate rounded-2xl max-w-xs w-full p-5 shadow-2xl">
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card modal-animate rounded-t-3xl sm:rounded-2xl max-w-md sm:max-w-xs w-full p-5 pb-safe shadow-2xl">
       <h4 id="confirmTitle" class="text-base font-semibold text-textPrimary">Confirmar</h4>
       <p id="confirmMessage" class="text-xs text-textMuted mt-1.5 leading-relaxed"></p>
       <div class="grid grid-cols-2 gap-2.5 mt-5">
@@ -728,11 +762,11 @@
   </div>
 
   <!-- GOAL EDIT MODAL -->
-  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card modal-animate rounded-2xl max-w-xs w-full p-5 space-y-4 shadow-2xl">
+  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-card modal-animate rounded-t-3xl sm:rounded-2xl max-w-md sm:max-w-xs w-full p-5 pb-safe space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h4 class="text-base font-semibold text-textPrimary">Editar Meta de Peso</h4>
-        <button onclick="closeGoalModal()" class="text-textMuted hover:text-textPrimary p-1">✕</button>
+        <button onclick="closeGoalModal()" class="w-9 h-9 flex items-center justify-center rounded-xl text-textMuted hover:text-textPrimary hover:bg-surfaceAlt transition" aria-label="Fechar modal">✕</button>
       </div>
       <div class="space-y-3">
         <div>
@@ -898,74 +932,74 @@
         seg: {
           code: 'SESSÃO A • SEGUNDA',
           title: 'Peitoral Inferior & Tríceps',
-          cardioNote: 'Cardio: Esteira Inclinada (30 min)',
+          cardioNote: 'Cardio sugerido: Esteira inclinada • 30 min em ritmo moderado',
           muscles: ['peitoral', 'triceps'],
           exercises: [
-            { id: 'm_seg_1', name: 'Supino Declinado c/ Halteres', prescription: '1 Top Set 6-8 + 2 Back-off 10-12', rest: 120, sets: 3, defaultKg: 32, defaultReps: 8, note: 'Escápulas aduzidas e deprimidas; cotovelos a ~45° para poupar o ombro e maximizar o peitoral inferior.' },
-            { id: 'm_seg_2', name: 'Paralelas / Dips Convergente', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 0, defaultReps: 10, note: 'Incline o tronco à frente e desça com controle até o ombro alinhar ao cotovelo.' },
-            { id: 'm_seg_3', name: 'Tríceps Testa c/ Halteres', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Mantenha os braços fixos e levevemente inclinados para trás para tensão contínua na cabeça longa.' },
-            { id: 'm_seg_4', name: 'Tríceps Corda na Polia Alta', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 24, defaultReps: 15, note: 'Abra a corda ao final da extensão e sustente 1s de pico de contração sem usar o ombro.' }
+            { id: 'm_seg_1', name: 'Supino Declinado c/ Halteres', prescription: '1 série pesada (6–8) + 2 de volume (10–12)', rest: 120, sets: 3, defaultKg: 32, defaultReps: 8, note: 'Encaixe os ombros para trás e para baixo; desça os cotovelos a ~45° do tronco para proteger a articulação e focar o peitoral inferior.' },
+            { id: 'm_seg_2', name: 'Paralelas / Dips Convergente', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 0, defaultReps: 10, note: 'Incline levemente o tronco à frente e desça com controle até o ombro alinhar ao cotovelo, mantendo a tensão no peito.' },
+            { id: 'm_seg_3', name: 'Tríceps Testa c/ Halteres', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Mantenha os braços firmes e levemente inclinados para trás, garantindo alongamento e tensão contínua na cabeça longa do tríceps.' },
+            { id: 'm_seg_4', name: 'Tríceps Corda na Polia Alta', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 24, defaultReps: 15, note: 'Afaste as pontas da corda ao estender totalmente o cotovelo e segure 1s no final sem balançar os ombros.' }
           ]
         },
         ter: {
           code: 'SESSÃO B • TERÇA',
-          title: 'Pernas Completo (Quadríceps Distal)',
-          cardioNote: 'Cardio: Caminhada Leve (30 min)',
+          title: 'Pernas Completo (Foco em Quadríceps)',
+          cardioNote: 'Cardio sugerido: Caminhada leve • 30 min para soltar a musculatura',
           muscles: ['quadriceps', 'posteriores'],
           exercises: [
-            { id: 'm_ter_1', name: 'Hack Squat pés baixos', prescription: '1 Top Set 8-10 + 2 Back-off 12', rest: 120, sets: 3, defaultKg: 80, defaultReps: 10, note: 'Controle a descida (2–3s) mantendo o quadril e a lombar totalmente colados no encosto.' },
-            { id: 'm_ter_2', name: 'Leg Press 45º', prescription: '3x 10-12 reps', rest: 90, sets: 3, defaultKg: 180, defaultReps: 12, note: 'Não estenda completamente os joelhos no topo; mantenha a tensão constante no quadríceps.' },
-            { id: 'm_ter_3', name: 'Cadeira Extensora', prescription: '3x 12-15 isometria 2s', rest: 60, sets: 3, defaultKg: 54, defaultReps: 12, note: 'Segure 2s no topo de cada repetição para recrutar o vasto medial (gota do joelho).' },
-            { id: 'm_ter_4', name: 'Mesa Flexora', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 44, defaultReps: 12, note: 'Pressione o quadril contra o banco durante toda a execução para isolar os isquiotibiais.' }
+            { id: 'm_ter_1', name: 'Hack Squat (pés mais baixos)', prescription: '1 série pesada (8–10) + 2 de volume (12)', rest: 120, sets: 3, defaultKg: 80, defaultReps: 10, note: 'Desça em 2 a 3 segundos mantendo lombar e quadril bem apoiados no encosto, priorizando a amplitude confortável dos joelhos.' },
+            { id: 'm_ter_2', name: 'Leg Press 45º', prescription: '3 séries • 10–12 reps', rest: 90, sets: 3, defaultKg: 180, defaultReps: 12, note: 'Evite travar os joelhos no topo; pare um pouco antes da extensão total para manter o quadríceps sob tensão contínua.' },
+            { id: 'm_ter_3', name: 'Cadeira Extensora', prescription: '3 séries • 12–15 reps (pausa 2s no topo)', rest: 60, sets: 3, defaultKg: 54, defaultReps: 12, note: 'Sustente 2 segundos com a perna estendida a cada repetição para ativar melhor a região próxima ao joelho.' },
+            { id: 'm_ter_4', name: 'Mesa Flexora', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 44, defaultReps: 12, note: 'Mantenha o quadril pressionado contra o banco do início ao fim para isolar os posteriores de coxa sem compensar na lombar.' }
           ]
         },
         qua: {
           code: 'SESSÃO C • QUARTA',
           title: 'Costas & Bíceps',
-          cardioNote: 'Cardio: Corda 1:1 (30 min)',
+          cardioNote: 'Cardio sugerido: Corda intervalada 1:1 • 30 min',
           muscles: ['costas', 'biceps', 'deltoides'],
           exercises: [
-            { id: 'm_qua_1', name: 'Puxada Alta Pronada', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 64, defaultReps: 10, note: 'Inicie o movimento deprimindo as escápulas e puxe no plano frontal em direção à clavícula.' },
-            { id: 'm_qua_2', name: 'Remada Baixa no Triângulo', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 70, defaultReps: 10, note: 'Alongue bem as dorsais na fase excêntrica sem balançar a lombar.' },
-            { id: 'm_qua_3', name: 'Crucifixo Inverso', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 40, defaultReps: 15, note: 'Puxe pelos cotovelos mantendo os ombros afastados das orelhas para isolar o deltoide posterior.' },
-            { id: 'm_qua_4', name: 'Rosca Alternada Banco Inclinado', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 16, defaultReps: 12, note: 'Mantenha os cotovelos apontando para baixo e supinação total na subida.' }
+            { id: 'm_qua_1', name: 'Puxada Alta Pronada', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 64, defaultReps: 10, note: 'Comece abaixando os ombros longe das orelhas e puxe a barra em direção ao alto do peito, guiando pelos cotovelos.' },
+            { id: 'm_qua_2', name: 'Remada Baixa no Triângulo', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 70, defaultReps: 10, note: 'Deixe as escápulas alongarem bem na volta e puxe em direção ao abdômen sem usar impulso da lombar.' },
+            { id: 'm_qua_3', name: 'Crucifixo Inverso', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 40, defaultReps: 15, note: 'Conduza os braços para trás mantendo os ombros relaxados para trabalhar a parte posterior do deltoide e a postura.' },
+            { id: 'm_qua_4', name: 'Rosca Alternada no Banco Inclinado', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 16, defaultReps: 12, note: 'Deixe os braços pendurados na vertical e gire a palma da mão para cima durante a subida para ativar todo o bíceps.' }
           ]
         },
         qui: {
           code: 'SESSÃO D • QUINTA',
           title: 'Peitoral, Ombros & Antebraço',
-          cardioNote: 'Cardio: Esteira HIIT 1:1 (30 min)',
+          cardioNote: 'Cardio sugerido: Esteira HIIT 1:1 • 30 min',
           muscles: ['peitoral', 'deltoides', 'antebraco'],
           exercises: [
-            { id: 'm_qui_1', name: 'Crossover Polia Alta', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 15, note: 'Conduza as mãos em direção à linha do quadril, cruzando os punhos para encurtar o peitoral inferior.' },
-            { id: 'm_qui_2', name: 'Desenvolvimento Sentado c/ Halteres', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 24, defaultReps: 10, note: 'Trabalhe no plano escapular (cotovelos levemente à frente do tronco) para maior segurança articular.' },
-            { id: 'm_qui_3', name: 'Elevação Lateral', prescription: '4x 12-15 reps', rest: 60, sets: 4, defaultKg: 10, defaultReps: 15, note: 'Conduza o movimento pelos cotovelos, evitando encolher os trapézios na subida.' },
-            { id: 'm_qui_4', name: 'Rosca de Punho', prescription: '3x 15-20 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 18, note: 'Desça até a ponta dos dedos e enrole o punho completamente com cadência controlada.' },
-            { id: 'm_qui_5', name: 'Extensão de Punho', prescription: '3x 15-20 reps', rest: 60, sets: 3, defaultKg: 8, defaultReps: 18, note: 'Carga leve e amplitude completa para equilibrar os extensores do antebraço.' }
+            { id: 'm_qui_1', name: 'Crossover Polia Alta', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 15, note: 'Leve as mãos em direção à linha do quadril, aproximando os punhos no final para contrair bem a parte inferior do peito.' },
+            { id: 'm_qui_2', name: 'Desenvolvimento Sentado c/ Halteres', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 24, defaultReps: 10, note: 'Mantenha os cotovelos levemente à frente da linha do corpo (plano escapular), dando mais conforto e segurança aos ombros.' },
+            { id: 'm_qui_3', name: 'Elevação Lateral', prescription: '4 séries • 12–15 reps', rest: 60, sets: 4, defaultKg: 10, defaultReps: 15, note: 'Suba conduzindo pelos cotovelos até a altura dos ombros, evitando encolher o trapézio para não roubar a carga.' },
+            { id: 'm_qui_4', name: 'Rosca de Punho', prescription: '3 séries • 15–20 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 18, note: 'Deixe o peso rolar até a ponta dos dedos na descida e flexione o punho por completo com ritmo controlado.' },
+            { id: 'm_qui_5', name: 'Extensão de Punho', prescription: '3 séries • 15–20 reps', rest: 60, sets: 3, defaultKg: 8, defaultReps: 18, note: 'Use carga leve e priorize a amplitude total para fortalecer os extensores e equilibrar a força do antebraço.' }
           ]
         },
         sex: {
           code: 'SESSÃO E • SEXTA',
-          title: 'Cadeia Posterior, Terra & Panturrilha',
-          cardioNote: 'Cardio: Esteira Inclinada (30 min)',
+          title: 'Posterior, Terra & Panturrilha',
+          cardioNote: 'Cardio sugerido: Esteira inclinada • 30 min em ritmo constante',
           muscles: ['posteriores', 'costas', 'panturrilha'],
           exercises: [
-            { id: 'm_sex_1', name: 'Levantamento Terra', prescription: '3x 5-6 reps', rest: 120, sets: 3, defaultKg: 110, defaultReps: 6, note: 'Bracing abdominal firme, barra sempre rente às canelas e extensão limpa de quadril.' },
-            { id: 'm_sex_2', name: 'Stiff c/ Halteres', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 28, defaultReps: 10, note: 'Empurre o quadril para trás mantendo a coluna neutra até o alongamento máximo dos posteriores.' },
-            { id: 'm_sex_3', name: 'Gêmeos Sentado', prescription: '3x 15 reps', rest: 60, sets: 3, defaultKg: 40, defaultReps: 15, note: 'Pausa de 2s no ponto de maior alongamento embaixo para eliminar o reflexo elástico.' },
-            { id: 'm_sex_4', name: 'Gêmeos em Pé', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 60, defaultReps: 15, note: 'Empurre pelo dedão do pé e segure 1s de contração máxima no topo.' }
+            { id: 'm_sex_1', name: 'Levantamento Terra', prescription: '3 séries • 5–6 reps', rest: 120, sets: 3, defaultKg: 110, defaultReps: 6, note: 'Respire fundo travando o abdômen antes de sair do chão, mantenha a barra rente às pernas e finalize contraindo os glúteos.' },
+            { id: 'm_sex_2', name: 'Stiff c/ Halteres', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 28, defaultReps: 10, note: 'Empurre o quadril para trás com a coluna neutra até sentir o alongamento completo dos posteriores, sem arredondar as costas.' },
+            { id: 'm_sex_3', name: 'Gêmeos Sentado', prescription: '3 séries • 15 reps', rest: 60, sets: 3, defaultKg: 40, defaultReps: 15, note: 'Faça uma pausa de 2 segundos no ponto mais baixo de alongamento antes de subir, evitando usar o embalo do tornozelo.' },
+            { id: 'm_sex_4', name: 'Gêmeos em Pé', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 60, defaultReps: 15, note: 'Impulsione o movimento pela base do dedão e segure 1 segundo no ponto mais alto para máxima contração.' }
           ]
         },
         sab: {
           code: 'SESSÃO F • SÁBADO',
           title: 'Peitoral Superior & Tríceps',
-          cardioNote: 'Cardio: Corda + Esteira (30 min)',
+          cardioNote: 'Cardio sugerido: Corda + Esteira • 30 min combinados',
           muscles: ['peitoral', 'triceps'],
           exercises: [
-            { id: 'm_sab_1', name: 'Supino Inclinado 30º c/ Halteres', prescription: '3x 8-10 reps', rest: 90, sets: 3, defaultKg: 30, defaultReps: 10, note: 'Banco em 30° foca a porção clavicular sem transferir tensão excessiva para o deltoide anterior.' },
-            { id: 'm_sab_2', name: 'Peck Deck', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 60, defaultReps: 12, note: 'Mantenha o peito estufado e pense em aproximar os cotovelos, não apenas as mãos.' },
-            { id: 'm_sab_3', name: 'Tríceps Francês Unilateral', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Alongamento máximo da cabeça longa; mantenha o cotovelo apontado para cima e estável.' },
-            { id: 'm_sab_4', name: 'Tríceps Coice na Polia', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 12, defaultReps: 15, note: 'Tronco firme paralelo ao solo e pausa de 1s no ponto de extensão completa.' }
+            { id: 'm_sab_1', name: 'Supino Inclinado 30º c/ Halteres', prescription: '3 séries • 8–10 reps', rest: 90, sets: 3, defaultKg: 30, defaultReps: 10, note: 'A inclinação em 30° direciona o esforço para o peitoral superior sem sobrecarregar a parte da frente do ombro.' },
+            { id: 'm_sab_2', name: 'Peck Deck', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 60, defaultReps: 12, note: 'Mantenha o peito aberto e foque em aproximar os cotovelos à frente do corpo, sentindo o alongamento na abertura.' },
+            { id: 'm_sab_3', name: 'Tríceps Francês Unilateral', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Mantenha o cotovelo apontado para cima e estável, buscando um alongamento completo atrás da cabeça antes de estender.' },
+            { id: 'm_sab_4', name: 'Tríceps Coice na Polia', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 12, defaultReps: 15, note: 'Estabilize o tronco inclinado à frente e segure 1 segundo quando o braço estiver totalmente alinhado atrás.' }
           ]
         }
       };
@@ -976,79 +1010,79 @@
         seg: {
           code: 'SESSÃO A • SEGUNDA',
           title: 'Glúteo & Posterior',
-          cardioNote: 'Cardio: Escada (20–30 min)',
+          cardioNote: 'Cardio sugerido: Escada • 20 a 30 min em ritmo contínuo',
           muscles: ['gluteo', 'posteriores'],
           exercises: [
-            { id: 'f_seg_1', name: 'Elevação Pélvica na Máquina/Barra', prescription: '4x 8-10 reps (pausa 2s topo)', rest: 90, sets: 4, defaultKg: 40, defaultReps: 10, note: 'Queixo no peito, retroversão pélvica e contração máxima de glúteo por 2s no topo.' },
-            { id: 'f_seg_2', name: 'Stiff c/ Halteres', prescription: '3x 10-12 reps', rest: 90, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Joelhos semiflexionados fixos e halteres deslizando rente às coxas para isolar o posterior.' },
-            { id: 'f_seg_3', name: 'Cadeira Abdutora inclinada à frente', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Incline o tronco à frente sem arredondar a lombar para enfatizar o glúteo máximo.' },
-            { id: 'f_seg_4', name: 'Mesa Flexora', prescription: '3x 10-12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Quadril pressionado contra o banco e descida controlada em 3s.' },
-            { id: 'f_seg_5', name: 'Glúteo no Cabo Coice', prescription: '3x 12-15 reps cada lado', rest: 60, sets: 3, defaultKg: 10, defaultReps: 15, note: 'Pelve estável sem girar o tronco ou compensar na lombar.' }
+            { id: 'f_seg_1', name: 'Elevação Pélvica na Máquina/Barra', prescription: '4 séries • 8–10 reps (pausa 2s no topo)', rest: 90, sets: 4, defaultKg: 40, defaultReps: 10, note: 'Mantenha o queixo próximo ao peito e o olhar à frente; suba contraindo os glúteos por 2 segundos sem arquear a lombar.' },
+            { id: 'f_seg_2', name: 'Stiff c/ Halteres', prescription: '3 séries • 10–12 reps', rest: 90, sets: 3, defaultKg: 14, defaultReps: 12, note: 'Com os joelhos levemente flexionados, deslize os halteres rente às pernas empurrando o quadril para trás até alongar o posterior.' },
+            { id: 'f_seg_3', name: 'Cadeira Abdutora (tronco inclinado)', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Incline o tronco suavemente à frente mantendo a coluna alinhada para aumentar a ativação do glúteo máximo.' },
+            { id: 'f_seg_4', name: 'Mesa Flexora', prescription: '3 séries • 10–12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Pressione o quadril contra o estofado e controle o retorno do peso em cerca de 3 segundos.' },
+            { id: 'f_seg_5', name: 'Glúteo no Cabo (Coice)', prescription: '3 séries • 12–15 reps cada lado', rest: 60, sets: 3, defaultKg: 10, defaultReps: 15, note: 'Estabilize o abdômen para não girar o quadril nem forçar a lombar; concentre o movimento apenas na extensão do glúteo.' }
           ]
         },
         ter: {
           code: 'SESSÃO B • TERÇA',
-          title: 'Superiores Sutil & Abdômen',
-          cardioNote: 'Cardio: Esteira Inclinada (25–30 min)',
+          title: 'Superiores, Postura & Abdômen',
+          cardioNote: 'Cardio sugerido: Esteira inclinada • 25 a 30 min',
           muscles: ['superiores', 'deltoides', 'abdomen'],
           exercises: [
-            { id: 'f_ter_1', name: 'Puxada Alta Pronada leve', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Peito aberto e ombros baixos para postura elegante e definição sutil.' },
-            { id: 'f_ter_2', name: 'Remada Baixa', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Aperte as escápulas no final da puxada mantendo a coluna alinhada.' },
-            { id: 'f_ter_3', name: 'Elevação Lateral c/ Halteres', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 4, defaultReps: 15, note: 'Cotovelos levemente flexionados e subida controlada até a linha dos ombros.' },
-            { id: 'f_ter_4', name: 'Tríceps Corda', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 12, defaultReps: 15, note: 'Firmeza no braço: cotovelos colados ao tronco e extensão completa embaixo.' },
-            { id: 'f_ter_5', name: 'Supra Reto na Máquina/Solo', prescription: '3x 15 reps (sem oblíquos)', rest: 45, sets: 3, defaultKg: 10, defaultReps: 15, note: 'Flexão reta de tronco sem rotação lateral para preservar a linha de cintura.' }
+            { id: 'f_ter_1', name: 'Puxada Alta Pronada leve', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Mantenha o peito aberto e os ombros baixos ao puxar, fortalecendo as costas para uma postura mais alinhada e definição sutil.' },
+            { id: 'f_ter_2', name: 'Remada Baixa', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Aproxime as escápulas suavemente ao final de cada puxada, mantendo o tronco firme e ereto.' },
+            { id: 'f_ter_3', name: 'Elevação Lateral c/ Halteres', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 4, defaultReps: 15, note: 'Com os cotovelos levemente flexionados, eleve os braços com controle até a linha dos ombros para desenhar o contorno lateral.' },
+            { id: 'f_ter_4', name: 'Tríceps Corda', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 12, defaultReps: 15, note: 'Mantenha os cotovelos junto às costelas e estenda os braços por completo embaixo para trabalhar firmeza sem balanço.' },
+            { id: 'f_ter_5', name: 'Supra Reto na Máquina/Solo', prescription: '3 séries • 15 reps (foco reto abdominal)', rest: 45, sets: 3, defaultKg: 10, defaultReps: 15, note: 'Execute a flexão de tronco em linha reta, sem rotações laterais, para fortalecer o centro sem alargar a cintura.' }
           ]
         },
         qua: {
           code: 'SESSÃO C • QUARTA',
-          title: 'Quadríceps (Joelho Seguro) & Panturrilha',
-          cardioNote: 'Cardio: Elíptico (20–30 min)',
+          title: 'Quadríceps & Panturrilha (Foco Articular)',
+          cardioNote: 'Cardio sugerido: Elíptico • 20 a 30 min sem impacto',
           muscles: ['quadriceps', 'panturrilha'],
           exercises: [
-            { id: 'f_qua_1', name: 'Leg Press 45º pés médios/altos', prescription: '3x 10-12 reps', rest: 90, sets: 3, defaultKg: 80, defaultReps: 12, note: 'Pés médios/altos preservam os joelhos e aumentam o recrutamento de glúteo e quadríceps.' },
-            { id: 'f_qua_2', name: 'Agachamento Smith/Caixa controlado', prescription: '3x 10 reps', rest: 90, sets: 3, defaultKg: 20, defaultReps: 10, note: 'Desça com controle até a referência sem deixar os joelhos colapsarem para dentro.' },
-            { id: 'f_qua_3', name: 'Cadeira Extensora (pausa isométrica)', prescription: '3x 12 reps (segura 2s)', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Segure 2s no topo com carga moderada para fortalecer o quadríceps protegendo a patela.' },
-            { id: 'f_qua_4', name: 'Cadeira Adutora', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 30, defaultReps: 15, note: 'Abertura suave e fechamento firme com 1s de pausa no centro.' },
-            { id: 'f_qua_5', name: 'Gêmeos Sentado', prescription: '3x 15 reps', rest: 45, sets: 3, defaultKg: 20, defaultReps: 15, note: 'Amplitude completa com pausa breve embaixo para evitar impulso.' }
+            { id: 'f_qua_1', name: 'Leg Press 45º (pés médios/altos)', prescription: '3 séries • 10–12 reps', rest: 90, sets: 3, defaultKg: 80, defaultReps: 12, note: 'Posicionar os pés mais altos na plataforma reduz a pressão nos joelhos e distribui melhor o esforço entre quadríceps e glúteos.' },
+            { id: 'f_qua_2', name: 'Agachamento Smith / Caixa controlado', prescription: '3 séries • 10 reps', rest: 90, sets: 3, defaultKg: 20, defaultReps: 10, note: 'Desça de forma controlada até a referência e mantenha os joelhos alinhados à ponta dos pés durante toda a subida.' },
+            { id: 'f_qua_3', name: 'Cadeira Extensora (isometria)', prescription: '3 séries • 12 reps (pausa 2s no topo)', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Segure 2 segundos no topo com carga moderada; essa pausa fortalece a musculatura estabilizadora e protege a patela.' },
+            { id: 'f_qua_4', name: 'Cadeira Adutora', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 30, defaultReps: 15, note: 'Abra até um alongamento confortável e feche com firmeza, segurando 1 segundo no centro.' },
+            { id: 'f_qua_5', name: 'Gêmeos Sentado', prescription: '3 séries • 15 reps', rest: 45, sets: 3, defaultKg: 20, defaultReps: 15, note: 'Desça o calcanhar ao máximo e faça uma pausa breve embaixo antes de subir, evitando impulsos.' }
           ]
         },
         qui: {
           code: 'SESSÃO D • QUINTA',
           title: 'Glúteo Isolado & Core',
-          cardioNote: 'Cardio: Escada (20–30 min)',
+          cardioNote: 'Cardio sugerido: Escada • 20 a 30 min em ritmo moderado',
           muscles: ['gluteo', 'abdomen'],
           exercises: [
-            { id: 'f_qui_1', name: 'Búlgaro/Afundo no Smith (passo longo)', prescription: '3x 10 reps cada perna', rest: 90, sets: 3, defaultKg: 10, defaultReps: 10, note: 'Tronco inclinado à frente e peso no calcanhar da frente para focar glúteo e poupar o joelho.' },
-            { id: 'f_qui_2', name: 'Elevação Pélvica Unilateral/Máquina', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 12, note: 'Mantenha o quadril nivelado durante toda a subida e descida.' },
-            { id: 'f_qui_3', name: 'Cadeira Abdutora reta', prescription: '3x 15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Costas apoiadas no encosto para focar no glúteo médio (contorno lateral).' },
-            { id: 'f_qui_4', name: 'Hiperextensão Lombar/Glúteo', prescription: '3x 12-15 reps', rest: 60, sets: 3, defaultKg: 5, defaultReps: 15, note: 'Pés levemente para fora; suba contraindo o glúteo sem hiperestender a lombar.' },
-            { id: 'f_qui_5', name: 'Prancha Reta', prescription: '3x 45-60s', rest: 45, sets: 3, defaultKg: 0, defaultReps: 1, note: 'Ative abdômen e glúteos em linha reta, sem deixar o quadril cair ou girar.' }
+            { id: 'f_qui_1', name: 'Búlgaro / Afundo no Smith (passo longo)', prescription: '3 séries • 10 reps cada perna', rest: 90, sets: 3, defaultKg: 10, defaultReps: 10, note: 'Um passo mais longo com leve inclinação do tronco concentra a força no glúteo e alivia a sobrecarga no joelho da frente.' },
+            { id: 'f_qui_2', name: 'Elevação Pélvica Unilateral/Máquina', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 20, defaultReps: 12, note: 'Mantenha os dois lados do quadril nivelados na subida e na descida para corrigir diferenças de força.' },
+            { id: 'f_qui_3', name: 'Cadeira Abdutora (costas apoiadas)', prescription: '3 séries • 15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Com as costas bem apoiadas no encosto, o foco vai para o glúteo médio, ajudando no desenho lateral do quadril.' },
+            { id: 'f_qui_4', name: 'Hiperextensão Lombar/Glúteo', prescription: '3 séries • 12–15 reps', rest: 60, sets: 3, defaultKg: 5, defaultReps: 15, note: 'Gire os pés levemente para fora e suba contraindo o glúteo até alinhar o corpo, sem exagerar na curvatura lombar.' },
+            { id: 'f_qui_5', name: 'Prancha Reta', prescription: '3 séries • 45–60s', rest: 45, sets: 3, defaultKg: 0, defaultReps: 1, note: 'Mantenha abdômen e glúteos contraídos formando uma linha firme dos ombros aos calcanhares, sem deixar o quadril cair.' }
           ]
         },
         sex: {
           code: 'SESSÃO E • SEXTA',
-          title: 'Superiores Sutil, Postura & Abdômen',
-          cardioNote: 'Cardio: Esteira Inclinada (25–30 min)',
+          title: 'Superiores, Postura & Abdômen',
+          cardioNote: 'Cardio sugerido: Esteira inclinada • 25 a 30 min',
           muscles: ['superiores', 'deltoides', 'abdomen'],
           exercises: [
-            { id: 'f_sex_1', name: 'Supino Inclinado c/ Halteres leve', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 6, defaultReps: 12, note: 'Descida suave e controlado para tonificar sem sobrecarregar os ombros.' },
-            { id: 'f_sex_2', name: 'Puxada Triângulo', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Conduza os cotovelos junto às costelas focando na postura ereta.' },
-            { id: 'f_sex_3', name: 'Crucifixo Inverso', prescription: '3x 15 reps', rest: 60, sets: 3, defaultKg: 15, defaultReps: 15, note: 'Essencial para abrir os ombros e manter a postura elegante.' },
-            { id: 'f_sex_4', name: 'Desenvolvimento Leve', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 5, defaultReps: 12, note: 'Execução fluida com cotovelos levemente à frente do tronco.' },
-            { id: 'f_sex_5', name: 'Abdominal Supra no Cabo (sem rotação)', prescription: '3x 15 reps', rest: 45, sets: 3, defaultKg: 15, defaultReps: 15, note: 'Enrole a coluna no plano reto sem puxar com o pescoço.' }
+            { id: 'f_sex_1', name: 'Supino Inclinado c/ Halteres leve', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 6, defaultReps: 12, note: 'Faça a descida suave e controlada, mantendo a tonicidade do peitoral superior sem sobrecarregar os ombros.' },
+            { id: 'f_sex_2', name: 'Puxada Triângulo', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Traga os cotovelos próximos às costelas com o peito aberto, reforçando o alinhamento postural.' },
+            { id: 'f_sex_3', name: 'Crucifixo Inverso', prescription: '3 séries • 15 reps', rest: 60, sets: 3, defaultKg: 15, defaultReps: 15, note: 'Movimento-chave para abrir os ombros e combater a postura curvada do dia a dia.' },
+            { id: 'f_sex_4', name: 'Desenvolvimento Leve', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 5, defaultReps: 12, note: 'Suba os halteres com fluidez mantendo os cotovelos levemente à frente do tronco para conforto dos ombros.' },
+            { id: 'f_sex_5', name: 'Abdominal Supra no Cabo', prescription: '3 séries • 15 reps (plano reto)', rest: 45, sets: 3, defaultKg: 15, defaultReps: 15, note: 'Enrole a coluna suavemente para baixo usando apenas o abdômen, sem puxar o cabo com o pescoço ou os braços.' }
           ]
         },
         sab: {
           code: 'SESSÃO F • SÁBADO',
           title: 'Posterior, Glúteo & Panturrilha',
-          cardioNote: 'Cardio: Escada (20–30 min)',
+          cardioNote: 'Cardio sugerido: Escada • 20 a 30 min em ritmo moderado',
           muscles: ['posteriores', 'gluteo', 'panturrilha'],
           exercises: [
-            { id: 'f_sab_1', name: 'Sumô no Smith/Halteres controlado', prescription: '3x 10-12 reps', rest: 90, sets: 3, defaultKg: 20, defaultReps: 12, note: 'Ponta dos pés voltada para fora e joelhos acompanhando a linha dos pés.' },
-            { id: 'f_sab_2', name: 'Flexora em Pé/Sentada', prescription: '3x 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Solte o ar na contração e segure 1s no ponto de maior tensão.' },
-            { id: 'f_sab_3', name: 'Stiff Unilateral', prescription: '3x 10-12 reps cada lado', rest: 60, sets: 3, defaultKg: 10, defaultReps: 12, note: 'Mantenha o quadril paralelo ao chão para corrigir assimetrias.' },
-            { id: 'f_sab_4', name: 'Abdutora 45º', prescription: '3x 15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Movimento contínuo sem bater as placas no retorno.' },
-            { id: 'f_sab_5', name: 'Gêmeos em Pé', prescription: '3x 15 reps', rest: 45, sets: 3, defaultKg: 30, defaultReps: 15, note: 'Subida máxima na ponta dos pés com descida lenta e completa.' }
+            { id: 'f_sab_1', name: 'Agachamento Sumô controlado', prescription: '3 séries • 10–12 reps', rest: 90, sets: 3, defaultKg: 20, defaultReps: 12, note: 'Afaste bem os pés com as pontas para fora e acompanhe essa direção com os joelhos ao descer, ativando internos de coxa e glúteos.' },
+            { id: 'f_sab_2', name: 'Flexora em Pé/Sentada', prescription: '3 séries • 12 reps', rest: 60, sets: 3, defaultKg: 25, defaultReps: 12, note: 'Expire ao flexionar a perna e segure 1 segundo no ponto de maior contração antes de retornar devagar.' },
+            { id: 'f_sab_3', name: 'Stiff Unilateral', prescription: '3 séries • 10–12 reps cada lado', rest: 60, sets: 3, defaultKg: 10, defaultReps: 12, note: 'Mantenha o quadril alinhado e paralelo ao chão durante toda a descida para trabalhar equilíbrio e corrigir assimetrias.' },
+            { id: 'f_sab_4', name: 'Cadeira Abdutora 45º', prescription: '3 séries • 15 reps', rest: 60, sets: 3, defaultKg: 35, defaultReps: 15, note: 'Mantenha o ritmo contínuo e controlado, evitando que as placas batam no retorno para não perder a tensão.' },
+            { id: 'f_sab_5', name: 'Gêmeos em Pé', prescription: '3 séries • 15 reps', rest: 45, sets: 3, defaultKg: 30, defaultReps: 15, note: 'Suba o máximo possível na ponta dos pés e desça devagar até sentir o alongamento completo da panturrilha.' }
           ]
         }
       };
@@ -1180,7 +1214,7 @@
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`nav-${t}`);
         btn.className = t === tab
-          ? 'flex flex-col items-center justify-center gap-1 transition active:scale-90 text-accent accent-text-glow'
+          ? 'flex flex-col items-center justify-center gap-1 transition active:scale-90 nav-btn-active font-semibold'
           : 'flex flex-col items-center justify-center gap-1 transition active:scale-90 text-textMuted hover:text-textPrimary';
       });
       if (tab === 'recuperacao') renderRecovery();
@@ -2052,11 +2086,83 @@
     }
 
     // ========================================================
+    // HEXAGONAL CANVAS BACKGROUND (WITH REDUCED MOTION SUPPORT)
+    // ========================================================
+    function initHexCanvas() {
+      const canvas = document.getElementById('hex-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let tick = 0;
+      const size = 34;
+      const horiz = size * 1.5;
+      const vert = Math.sqrt(3) * size;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawHex(cx, cy, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, width, height);
+        const [r, g, b] = hexColorRGB;
+        const cols = Math.ceil(width / horiz) + 2;
+        const rows = Math.ceil(height / vert) + 2;
+
+        for (let col = -1; col < cols; col++) {
+          for (let row = -1; row < rows; row++) {
+            const cx = col * horiz;
+            const cy = row * vert + (col % 2 !== 0 ? vert / 2 : 0);
+            const wave = reduceMotion ? 0.5 : (Math.sin(tick * 0.015 + col * 0.45 + row * 0.35) + 1) * 0.5;
+            const alpha = 0.028 + wave * 0.045;
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            drawHex(cx, cy, size - 2);
+            ctx.stroke();
+          }
+        }
+
+        if (!reduceMotion) {
+          tick += 1;
+          requestAnimationFrame(renderFrame);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', () => {
+        resize();
+        if (reduceMotion) renderFrame();
+      });
+      renderFrame();
+    }
+
+    // ========================================================
     // INIT
     // ========================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       applyThemeVisuals();
+      initHexCanvas();
       const jsDayMap = ['seg', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
       activeDayKey = jsDayMap[new Date().getDay()] || 'seg';
 
@@ -2067,6 +2173,10 @@
       selectCardioTab(rootState.activeProfile === 'feminino' ? 'escada' : 'esteira');
       renderRecovery();
       renderEvolution();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
