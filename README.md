@@ -19,3 +19,4 @@ Aplicativo web progressivo (PWA) e interativo para acompanhamento de fichas de t
 ## 💻 Como Executar
 
 Basta abrir o arquivo `index.html` em qualquer navegador moderno ou hospedar em serviços estáticos como GitHub Pages, Vercel ou Netlify.
+
