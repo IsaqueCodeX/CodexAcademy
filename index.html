@@ -59,8 +59,8 @@
       --accent: #00E5FF;
       --accent-deep: #00A8CC;
       --accent-rgb: 0, 229, 255;
-      --header-bg: rgba(6, 11, 15, 0.80);
-      --nav-bg: rgba(8, 14, 18, 0.90);
+      --header-bg: rgba(6, 11, 15, 0.84);
+      --nav-bg: rgba(8, 14, 18, 0.96);
     }
 
     [data-theme="feminino"] {
@@ -71,13 +71,18 @@
       --accent: #A855F7;
       --accent-deep: #C084FC;
       --accent-rgb: 168, 85, 247;
-      --header-bg: rgba(10, 6, 14, 0.82);
-      --nav-bg: rgba(14, 9, 20, 0.92);
+      --header-bg: rgba(10, 6, 14, 0.86);
+      --nav-bg: rgba(14, 9, 20, 0.96);
     }
 
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+    }
+
+    html {
+      background-color: #060B0F;
+      height: 100%;
     }
 
     body {
@@ -86,6 +91,7 @@
       font-family: 'Poppins', system-ui, sans-serif;
       overscroll-behavior-y: contain;
       overflow-x: hidden;
+      min-height: 100dvh;
       transition: background-color 0.35s ease;
     }
 
@@ -181,15 +187,15 @@
     }
 
     .pb-safe {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .main-bottom-pad {
-      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
     }
 
     .toast-bottom-pos {
-      bottom: calc(5.2rem + env(safe-area-inset-bottom));
+      bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     @keyframes tabEnter {
@@ -678,7 +684,7 @@
   </div>
 
   <!-- FIXED BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-borderSubtle/90 backdrop-blur-xl pb-safe transition-colors duration-300" style="background: var(--nav-bg);">
+  <nav class="fixed -bottom-px inset-x-0 z-30 border-t border-borderSubtle/90 backdrop-blur-xl pb-safe transition-colors duration-300" style="background: var(--nav-bg);">
     <div class="max-w-md mx-auto grid grid-cols-4 h-16 px-1">
       <button onclick="switchTab('treino')" id="nav-treino" class="flex flex-col items-center justify-center gap-1 transition active:scale-90">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1219,9 +1225,11 @@
     // ========================================================
     function applyThemeVisuals() {
       const isFem = rootState.activeProfile === 'feminino';
+      const bgHex = isFem ? '#0A060E' : '#060B0F';
+      document.documentElement.style.backgroundColor = bgHex;
       document.body.setAttribute('data-theme', rootState.activeProfile);
       hexColorRGB = isFem ? [168, 85, 247] : [0, 229, 255];
-      document.getElementById('metaThemeColor').setAttribute('content', isFem ? '#0A060E' : '#060B0F');
+      document.getElementById('metaThemeColor').setAttribute('content', bgHex);
 
       const mascBtn = document.getElementById('switchMascBtn');
       const femBtn = document.getElementById('switchFemBtn');

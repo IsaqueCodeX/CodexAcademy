@@ -1,4 +1,4 @@
-const CACHE_NAME = 'codex-academy-v3';
+const CACHE_NAME = 'codex-academy-v4';
 const ASSETS = [
   './',
   './index.html',
