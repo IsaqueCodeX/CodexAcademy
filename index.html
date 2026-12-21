@@ -208,10 +208,33 @@
       animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    @keyframes textShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .author-shimmer {
+      background: linear-gradient(
+        110deg,
+        var(--accent-deep) 0%,
+        var(--accent) 38%,
+        #ffffff 50%,
+        var(--accent) 62%,
+        var(--accent-deep) 100%
+      );
+      background-size: 250% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: textShimmer 3.8s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.35));
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .tab-animate,
       .modal-animate,
-      .ring-progress {
+      .ring-progress,
+      .author-shimmer {
         animation: none !important;
         transition: none !important;
       }
@@ -321,7 +344,7 @@
       </button>
 
       <footer class="pt-4 pb-1 text-center">
-        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="text-accent font-medium">Isaque Santos</span></p>
+        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="author-shimmer font-semibold">Isaque Santos</span></p>
       </footer>
     </section>
 
@@ -357,7 +380,7 @@
       <div id="recoveryList" class="space-y-2.5"></div>
 
       <footer class="pt-4 pb-1 text-center">
-        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="text-accent font-medium">Isaque Santos</span></p>
+        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="author-shimmer font-semibold">Isaque Santos</span></p>
       </footer>
     </section>
 
@@ -502,7 +525,7 @@
       </div>
 
       <footer class="pt-4 pb-1 text-center">
-        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="text-accent font-medium">Isaque Santos</span></p>
+        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="author-shimmer font-semibold">Isaque Santos</span></p>
       </footer>
     </section>
 
@@ -616,7 +639,7 @@
       </div>
 
       <footer class="pt-4 pb-1 text-center">
-        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="text-accent font-medium">Isaque Santos</span></p>
+        <p class="text-[11px] text-textMuted tracking-wide">Desenvolvido por <span class="author-shimmer font-semibold">Isaque Santos</span></p>
       </footer>
     </section>
 
