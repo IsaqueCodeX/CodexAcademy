@@ -1138,18 +1138,47 @@
       return rootState.profiles[rootState.activeProfile];
     }
 
+    function syncDefaultWorkoutCopy(profile, type) {
+      const defaults = type === 'feminino' ? getDefaultFemaleWorkouts() : getDefaultMaleWorkouts();
+      if (!profile.workouts) {
+        profile.workouts = defaults;
+        return;
+      }
+      DAYS_ORDER.forEach(d => {
+        const defDay = defaults[d.key];
+        const curDay = profile.workouts[d.key];
+        if (!defDay || !curDay) return;
+        curDay.code = defDay.code;
+        curDay.title = defDay.title;
+        curDay.cardioNote = defDay.cardioNote;
+        const defById = Object.fromEntries(defDay.exercises.map(ex => [ex.id, ex]));
+        curDay.exercises = (curDay.exercises || []).map(ex => {
+          const defEx = defById[ex.id];
+          if (!defEx) return ex;
+          return { ...ex, name: defEx.name, prescription: defEx.prescription, note: defEx.note };
+        });
+      });
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           rootState = {
+            copyVersion: parsed.copyVersion || 1,
             activeProfile: parsed.activeProfile === 'feminino' ? 'feminino' : 'masculino',
             profiles: {
               masculino: { ...createDefaultProfileData('masculino'), ...(parsed.profiles?.masculino || {}) },
               feminino: { ...createDefaultProfileData('feminino'), ...(parsed.profiles?.feminino || {}) }
             }
           };
+          if (rootState.copyVersion < 2) {
+            syncDefaultWorkoutCopy(rootState.profiles.masculino, 'masculino');
+            syncDefaultWorkoutCopy(rootState.profiles.feminino, 'feminino');
+            rootState.copyVersion = 2;
+            saveState();
+          }
         }
       } catch (e) {
         rootState = getDefaultRootState();
